@@ -1,0 +1,444 @@
+/* 전체 앱 스타일 */
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 20px;
+}
+
+/* 명언 컨테이너 */
+.quote-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  max-width: 900px;
+  width: 100%;
+}
+
+/* 헤더 컨트롤 */
+.header-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+}
+
+/* 카테고리 버튼 컨테이너 */
+.category-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* 카테고리 버튼 */
+.category-btn {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  padding: 12px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.category-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.category-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.category-btn.active {
+  background: white;
+  color: #667eea;
+  border-color: white;
+  box-shadow: 0 5px 20px rgba(255, 255, 255, 0.3);
+}
+
+/* 즐겨찾기 토글 버튼 */
+.favorites-toggle-btn {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  padding: 12px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.favorites-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.favorites-toggle-btn.active {
+  background: #ffd700;
+  color: #764ba2;
+  border-color: #ffd700;
+  box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+}
+
+/* 명언 카드 */
+.quote-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 60px 50px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  position: relative;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.3s ease;
+  width: 100%;
+}
+
+.quote-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+}
+
+/* 따옴표 아이콘 */
+.quote-icon {
+  font-size: 80px;
+  color: #667eea;
+  opacity: 0.3;
+  position: absolute;
+  top: 20px;
+  left: 30px;
+  font-family: Georgia, serif;
+  line-height: 1;
+}
+
+/* 명언 텍스트 */
+.quote-text {
+  font-size: 28px;
+  line-height: 1.6;
+  color: #2d3748;
+  margin: 0 0 25px 0;
+  font-weight: 500;
+  position: relative;
+  z-index: 1;
+}
+
+/* 작가 이름 */
+.quote-author {
+  font-size: 20px;
+  color: #667eea;
+  font-style: italic;
+  margin: 0 0 15px 0;
+  font-weight: 600;
+}
+
+/* 진행 상황 표시 */
+.quote-progress {
+  font-size: 14px;
+  color: #a0aec0;
+  font-weight: 500;
+  padding: 8px 16px;
+  background: rgba(102, 126, 234, 0.1);
+  border-radius: 20px;
+  margin-top: 10px;
+}
+
+/* 즐겨찾기 버튼 (카드 내부) */
+.favorite-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  font-size: 32px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+  padding: 5px;
+}
+
+.favorite-btn:hover {
+  transform: scale(1.2);
+}
+
+.favorite-btn.favorited {
+  animation: pulse 0.5s ease;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+
+/* 새로운 명언 보기 버튼 */
+.new-quote-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 18px 45px;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.new-quote-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.new-quote-btn:active {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.5);
+}
+
+/* 즐겨찾기 리스트 */
+.favorites-list {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.favorites-title {
+  color: #667eea;
+  font-size: 32px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.no-favorites {
+  text-align: center;
+  color: #a0aec0;
+  font-size: 18px;
+  padding: 40px;
+}
+
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.favorite-card {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  position: relative;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.favorite-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  border-color: #667eea;
+}
+
+.favorite-category-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 5px 12px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.favorite-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #2d3748;
+  margin: 0 0 15px 0;
+  font-weight: 500;
+}
+
+.favorite-author {
+  font-size: 14px;
+  color: #667eea;
+  font-style: italic;
+  margin: 0;
+  font-weight: 600;
+}
+
+.remove-favorite-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 0, 0, 0.1);
+  color: #ff4444;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.remove-favorite-btn:hover {
+  background: #ff4444;
+  color: white;
+  transform: rotate(90deg);
+}
+
+/* 페이드 인/아웃 애니메이션 */
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+.fade-out {
+  animation: fadeOut 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .category-buttons {
+    gap: 10px;
+  }
+
+  .category-btn {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  .favorites-toggle-btn {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  .quote-card {
+    padding: 40px 30px;
+    min-height: 200px;
+  }
+
+  .quote-icon {
+    font-size: 60px;
+    top: 15px;
+    left: 20px;
+  }
+
+  .quote-text {
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+
+  .quote-author {
+    font-size: 18px;
+  }
+
+  .new-quote-btn {
+    padding: 15px 35px;
+    font-size: 16px;
+  }
+
+  .favorites-list {
+    padding: 25px;
+  }
+
+  .favorites-title {
+    font-size: 24px;
+  }
+
+  .favorites-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .category-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+
+  .favorites-toggle-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+
+  .quote-card {
+    padding: 30px 20px;
+  }
+
+  .quote-text {
+    font-size: 18px;
+  }
+
+  .quote-author {
+    font-size: 16px;
+  }
+
+  .quote-progress {
+    font-size: 12px;
+  }
+
+  .favorite-btn {
+    font-size: 24px;
+    top: 15px;
+    right: 15px;
+  }
+
+  .favorites-list {
+    padding: 20px;
+  }
+
+  .favorites-title {
+    font-size: 20px;
+  }
+}
